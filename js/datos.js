@@ -35,7 +35,7 @@ export async function iniciar() {
 }
 
 // ───────────────────────── modo demo ─────────────────────────
-const CLAVE_DEMO = 'cet_demo_v1';
+const CLAVE_DEMO = 'cet_demo_v2';
 const leerDemo = () => JSON.parse(localStorage.getItem(CLAVE_DEMO) || '{}');
 const escribirDemo = d => localStorage.setItem(CLAVE_DEMO, JSON.stringify(d));
 const nuevoId = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
@@ -195,9 +195,16 @@ export async function marcarCuota(socio, periodo, pagada, monto, medio = 'manual
 }
 
 // ───────────────────────── datos de ejemplo (demo) ─────────────────────────
+// Parte vacío. Con ?ejemplo en la dirección se cargan datos de muestra (lo usa la prueba).
 function sembrarDemo() {
+  localStorage.removeItem('cet_demo_v1');
   if (localStorage.getItem(CLAVE_DEMO)) return;
   const anio = new Date().getFullYear();
+  if (!new URLSearchParams(location.search).has('ejemplo')) {
+    escribirDemo({ sitio: [{ id: 'config', nombreClub: 'Municipal Español de Talca', temporada: String(anio),
+      cuotaMensual: 0, lnbUrl: 'https://www.lnbchile.cl', linkPago: '', instagram: '', textoSocios: '', sociosActivos: 0 }] });
+    return;
+  }
   const p = periodoActual();
   const mes = (n, dia = 10) => {
     const d = new Date(anio, n, dia);

@@ -30,7 +30,14 @@ const servidor = http.createServer((req, res) => {
   const afirmar = (cond, msg) => { if (!cond) throw new Error('Falló: ' + msg); };
 
   // sitio público
+  // sin datos: el sitio parte vacío
   await pagina.goto(base + 'index.html');
+  await pagina.waitForSelector('#grilla-plantilla .vacio');
+  afirmar(await pagina.locator('.jugador').count() === 0, 'sitio vacío por defecto');
+  await pagina.evaluate(() => localStorage.clear());
+
+  // con datos de muestra
+  await pagina.goto(base + 'index.html?ejemplo');
   await pagina.waitForSelector('#grilla-plantilla .jugador');
   afirmar(await pagina.locator('#grilla-proyeccion .jugador').count() > 0, 'proyección');
   afirmar(await pagina.locator('#cuerpo-tabla tr.nuestro').count() === 1, 'tabla destaca al Español');

@@ -26,7 +26,7 @@ igual que YourLift.
 
 Roles: **Administrador** ve todo. **Editor** solo lo deportivo y el sitio (no ve sueldos ni finanzas).
 
-Cada lista tiene su botón **⬇ Excel**. El PDF se genera con el diálogo de impresión del
+Cada lista tiene su botón **Excel**. El PDF se genera con el diálogo de impresión del
 navegador: elegir «Guardar como PDF».
 
 ## Modo demo
@@ -74,7 +74,7 @@ Dos formas (se elige en `js/config.js`, `modoPago`):
 
 ### 4. Socios
 
-Agregar cada socio en el panel con su correo y usar «✉ Acceso» para enviarle el enlace
+Agregar cada socio en el panel con su correo y usar «Enviar acceso» para enviarle el enlace
 de entrada al portal. El socio también puede pedirlo solo desde `socio.html`.
 
 ## Estructura

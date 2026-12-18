@@ -18,7 +18,7 @@ function pantallaIngreso() {
         <input id="email" type="email" required placeholder="tucorreo@ejemplo.cl" autocomplete="email">
         <p><button class="btn" type="submit">Enviarme el enlace</button></p>
       </form>
-      ${DEMO ? '<p class="sub">Modo demo: prueba con <b>juan@ejemplo.cl</b> o <b>maria@ejemplo.cl</b>; entra directo.</p>' : ''}
+      ${DEMO ? '<p class="sub">Modo demo: entra directo con el correo de un socio registrado en el panel.</p>' : ''}
       <p class="sub" id="msg-ingreso"></p>
     </div>`;
   $('f-ingreso').onsubmit = async e => {

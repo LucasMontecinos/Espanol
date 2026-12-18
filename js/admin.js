@@ -141,7 +141,7 @@ async function verResumen() {
   const maxCat = Math.max(1, ...cats.map(c => c[1]));
 
   caja().innerHTML = cabecera('Resumen de gastos e ingresos', `${selectorAnio('anio-resumen', anio)}
-    <button class="btn sec" id="btn-excel">⬇ Excel completo</button><button class="btn" id="btn-pdf">🖨 Informe PDF</button>`) + `
+    <button class="btn sec" id="btn-excel">Exportar Excel</button><button class="btn" id="btn-pdf">Informe PDF</button>`) + `
     <div class="cifras">
       <div class="cifra"><div class="l"><span class="marca-serie" style="background:var(--series-1)"></span>Ingresos ${anio}</div><div class="n">${clp(tot('ingresos'))}</div><div class="desc">Auspicios ${clp(tot('auspicios'))} · Cuotas ${clp(tot('cuotas'))}</div></div>
       <div class="cifra"><div class="l"><span class="marca-serie" style="background:var(--series-2)"></span>Gastos ${anio}</div><div class="n">${clp(tot('gastos'))}</div><div class="desc">Variables ${clp(tot('variables'))} · Sueldos ${clp(tot('sueldos'))}</div></div>
@@ -254,7 +254,7 @@ async function informePDF(anio) {
 /** Barras agrupadas ingresos/gastos por mes, con tooltip al pasar el mouse. */
 function dibujarGrafico(cont, meses) {
   const W = 900, H = 280, iz = 64, ab = 26, ar = 10;
-  const max = Math.max(1, ...meses.flatMap(m => [m.ingresos, m.gastos]));
+  const max = Math.max(100000, ...meses.flatMap(m => [m.ingresos, m.gastos]));
   const paso = Math.pow(10, Math.floor(Math.log10(max)));
   const tope = Math.ceil(max / paso) * paso;
   const y = v => ar + (H - ar - ab) * (1 - v / tope);
@@ -326,7 +326,7 @@ async function verMovimientos(tipo) {
   const filtroCat = esGasto ? `<select class="chico" id="f-cat"><option value="">Todas las categorías</option>${CATEGORIAS_GASTO.map(c => `<option>${esc(c)}</option>`).join('')}</select>` : '';
 
   caja().innerHTML = cabecera(esGasto ? 'Gastos' : 'Ingresos de auspiciadores',
-    `${selectorMes('f-periodo', periodo)}${filtroCat}<button class="btn sec" id="btn-excel">⬇ Excel</button><button class="btn" id="btn-nuevo">+ ${esGasto ? 'Nuevo gasto' : 'Nuevo ingreso'}</button>`) + `
+    `${selectorMes('f-periodo', periodo)}${filtroCat}<button class="btn sec" id="btn-excel">Excel</button><button class="btn" id="btn-nuevo">+ ${esGasto ? 'Nuevo gasto' : 'Nuevo ingreso'}</button>`) + `
     <div class="cifras"><div class="cifra"><div class="l">Total ${periodo.length === 4 ? periodo : nombrePeriodo(periodo)}</div><div class="n" id="total-mov">${clp(total)}</div></div>
     <div class="cifra"><div class="l">Registros</div><div class="n" id="n-mov">${lista.length}</div></div>
     ${esGasto ? `<div class="cifra"><div class="l">Por pagar</div><div class="n ${porPagar ? 'neg' : ''}">${clp(porPagar)}</div></div>` : ''}</div>
@@ -455,7 +455,7 @@ async function verJugadores() {
   const totalSueldos = conSueldo.reduce((s, j) => s + sueldoDe[j.id], 0);
   const pagado = conSueldo.filter(j => pagoDe[j.id]).reduce((s, j) => s + (Number(pagoDe[j.id].monto) || 0), 0);
 
-  caja().innerHTML = cabecera('Jugadores', `${esAdmin() ? selectorMes('f-periodo', periodo, false) + '<button class="btn sec" id="btn-excel">⬇ Excel</button>' : ''}<button class="btn" id="btn-nuevo">+ Añadir jugador</button>`) +
+  caja().innerHTML = cabecera('Jugadores', `${esAdmin() ? selectorMes('f-periodo', periodo, false) + '<button class="btn sec" id="btn-excel">Excel</button>' : ''}<button class="btn" id="btn-nuevo">+ Añadir jugador</button>`) +
     (esAdmin() ? `<div class="cifras">
       <div class="cifra"><div class="l">Planilla de sueldos (${esc(nombrePeriodo(periodo))})</div><div class="n">${clp(totalSueldos)}</div></div>
       <div class="cifra"><div class="l">Pagado</div><div class="n pos">${clp(pagado)}</div></div>
@@ -552,7 +552,7 @@ async function verSocios() {
   const activos = lista.filter(s => s.activo !== false);
   const alDia = activos.filter(s => pagadoPor.has(`${s.id}_${actual}`)).length;
 
-  caja().innerHTML = cabecera('Socios y cuotas', `${selectorAnio('f-anio', anio)}<button class="btn sec" id="btn-excel">⬇ Excel</button><button class="btn" id="btn-nuevo">+ Añadir socio</button>`) + `
+  caja().innerHTML = cabecera('Socios y cuotas', `${selectorAnio('f-anio', anio)}<button class="btn sec" id="btn-excel">Excel</button><button class="btn" id="btn-nuevo">+ Añadir socio</button>`) + `
     <div class="cifras">
       <div class="cifra"><div class="l">Cuota mensual</div>
         <div style="display:flex;gap:.4rem;margin-top:.3rem"><input id="in-cuota" type="number" min="0" step="500" value="${cuota || ''}" placeholder="Ej: 10000"><button class="btn peq" id="btn-cuota">Guardar</button></div></div>
@@ -569,10 +569,10 @@ async function verSocios() {
           return `<td style="padding:.3rem .15rem;text-align:center"><button class="celda-mes ${pago ? 'ok' : ''}" data-socio="${s.id}" data-periodo="${p}"
             title="${esc(nombrePeriodo(p))}: ${pago ? `pagada (${esc(pago.medio || 'manual')}, ${esc(fechaNum(pago.fecha))})` : 'pendiente — clic para registrar pago'}">${pago ? '✓' : ''}</button></td>`;
         }).join('')}
-        <td class="acc"><button class="btn sec peq" data-acceso="${s.id}" title="Enviar al correo el enlace del portal del socio">✉ Acceso</button> <button class="btn sec peq" data-editar="${s.id}">Editar</button> <button class="btn peligro peq" data-borrar="${s.id}">Borrar</button></td>
+        <td class="acc"><button class="btn sec peq" data-acceso="${s.id}" title="Enviar al correo el enlace del portal del socio">Enviar acceso</button> <button class="btn sec peq" data-editar="${s.id}">Editar</button> <button class="btn peligro peq" data-borrar="${s.id}">Borrar</button></td>
       </tr>`).join('') || `<tr><td colspan="14" class="vacio">Aún no hay socios.</td></tr>`}</tbody>
     </table></div>
-    <p class="ayuda">Clic en un mes para registrar o quitar el pago de la cuota. «✉ Acceso» envía al socio un enlace a su correo para entrar al portal y pagar en línea.</p>`;
+    <p class="ayuda">Clic en un mes para registrar o quitar el pago de la cuota. «Enviar acceso» envía al socio un enlace a su correo para entrar al portal y pagar en línea.</p>`;
 
   $('f-anio').onchange = e => { estado.anioSocios = +e.target.value; verSocios(); };
   $('btn-excel').onclick = () => descargarExcel(`Español Talca - Socios ${anio}`, [{ nombre: `Cuotas ${anio}`, filas: lista.map(s => ({
@@ -748,7 +748,7 @@ async function verSitio() {
         <div class="ancho"><button class="btn" type="submit">Guardar</button></div>
       </form>
     </div>
-    ${DEMO ? '<div class="tarjeta"><h2>Modo demo</h2><p class="desc">Los datos están solo en este navegador.</p><button class="btn peligro" id="btn-reiniciar">Volver a los datos de ejemplo</button></div>' : ''}`;
+    ${DEMO ? '<div class="tarjeta"><h2>Modo demo</h2><p class="desc">Los datos están solo en este navegador.</p><button class="btn peligro" id="btn-reiniciar">Borrar todos los datos</button></div>' : ''}`;
   $('in-foto').onchange = async e => {
     const f = e.target.files[0];
     if (!f) return;
@@ -757,7 +757,7 @@ async function verSitio() {
     verSitio();
   };
   if ($('btn-quitar-foto')) $('btn-quitar-foto').onclick = async () => { await guardar('sitio', 'foto', { img: '' }); verSitio(); };
-  if ($('btn-reiniciar')) $('btn-reiniciar').onclick = async () => { if (await confirmar('¿Borrar todo y volver a los datos de ejemplo?')) { reiniciarDemo(); location.reload(); } };
+  if ($('btn-reiniciar')) $('btn-reiniciar').onclick = async () => { if (await confirmar('¿Borrar todos los datos cargados en este navegador?')) { reiniciarDemo(); location.reload(); } };
   $('f-sitio').onsubmit = async e => {
     e.preventDefault();
     const datos = Object.fromEntries(new FormData(e.target));

@@ -32,7 +32,7 @@ function marcador(p) {
 
 async function cargar() {
   await iniciar();
-  if (DEMO) $('banda-demo').innerHTML = '<div class="demo-banda">Modo demo: datos de ejemplo guardados solo en este navegador.</div>';
+  if (DEMO) $('banda-demo').innerHTML = '<div class="demo-banda">Modo demo: los datos se guardan solo en este navegador.</div>';
 
   const [cfg, foto, plantilla, partidos, tabla, historico] = await Promise.all([
     config(), obtener('sitio', 'foto'), listar('plantilla'), listar('partidos'), listar('tabla'), listar('historico'),
@@ -41,7 +41,7 @@ async function cargar() {
   // datos generales
   const lnb = cfg.lnbUrl || 'https://www.lnbchile.cl';
   for (const id of ['link-lnb', 'link-lnb-menu', 'link-lnb-tabla']) $(id).href = lnb;
-  if (cfg.instagram) $('link-instagram').href = cfg.instagram; else $('link-instagram').style.display = 'none';
+  if (cfg.instagram) $('link-instagram').href = cfg.instagram; else $('enlaces-pie').innerHTML = '<a href="admin.html">Administración</a>';
   $('lema').textContent = `Básquetbol · Liga Nacional · Temporada ${cfg.temporada || new Date().getFullYear()}`;
   if (cfg.nombreClub) $('pie-nombre').textContent = cfg.nombreClub;
   $('n-socios').textContent = cfg.sociosActivos ?? 0;
@@ -104,7 +104,7 @@ async function cargar() {
       <div class="c">
         <div class="anio">${esc(t.anio)}</div>
         ${t.titulo ? `<div>${esc(t.titulo)}</div>` : ''}
-        ${t.logros ? `<div class="logro">🏆 ${esc(t.logros)}</div>` : ''}
+        ${t.logros ? `<div class="logro">${esc(t.logros)}</div>` : ''}
         ${nombres.length ? `<ul>${nombres.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
       </div>
     </article>`;
