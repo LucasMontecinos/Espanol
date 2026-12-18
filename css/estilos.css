@@ -184,3 +184,45 @@ footer.pie a { color: #ddd; }
 #avisos { position: fixed; bottom: 1rem; right: 1rem; display: flex; flex-direction: column; gap: .5rem; z-index: 100; }
 .aviso { padding: .75rem 1.1rem; border-radius: 10px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,.2); background: #1f6f2b; color: #fff; }
 .aviso-error { background: var(--rojo-osc); }
+
+/* historia del club */
+.sub-titulo { font-size: 1.35rem; margin-bottom: .8rem; }
+.estrellas { display: flex; flex-wrap: wrap; gap: .8rem; align-items: stretch; margin-bottom: 2rem; }
+.estrella { display: flex; flex-direction: column; align-items: center; min-width: 110px; padding: .8rem .9rem; border: 1px solid var(--linea); border-radius: var(--radio); background: #fff; text-align: center; }
+.estrella svg { width: 40px; height: 40px; fill: var(--amarillo); stroke: #c9a800; stroke-width: 1; }
+.estrella b { font-size: 1.2rem; font-family: var(--titulos); }
+.estrella span { font-size: .78rem; color: var(--texto-2); line-height: 1.2; }
+.estrella.menor svg { fill: #e6e6e1; stroke: #bdbdb6; }
+.estrellas-total { width: 100%; }
+.linea-tiempo { position: relative; padding-left: 0; }
+.linea-tiempo::before { content: ''; position: absolute; left: 86px; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--rojo), var(--amarillo), var(--rojo)); border-radius: 2px; }
+.hito { display: grid; grid-template-columns: 72px 1fr; gap: 34px; margin-bottom: 1.2rem; position: relative; }
+.hito::before { content: ''; position: absolute; left: 80px; top: .55rem; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid var(--rojo); }
+.hito.tipo-campeonato::before { background: var(--amarillo); border-color: var(--negro); }
+.hito-anio { font-family: var(--titulos); font-weight: 700; font-size: 1.15rem; text-align: right; padding-top: .25rem; }
+.hito-cuerpo { background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 1rem 1.2rem; }
+.hito.tipo-campeonato .hito-cuerpo { border-left: 6px solid var(--amarillo); }
+.hito.tipo-internacional .hito-cuerpo { border-left: 6px solid var(--rojo); }
+.hito-cuerpo h3 { font-size: 1.2rem; margin: .45rem 0 .3rem; display: flex; align-items: center; gap: .35rem; }
+.hito-cuerpo h3 svg { width: 22px; height: 22px; fill: var(--amarillo); stroke: #c9a800; flex: none; }
+.hito-cuerpo p { margin: .3rem 0; }
+.hito-res { font-weight: 700; color: var(--rojo-osc); }
+.etiqueta.revisar { background: #fff3e6; border-color: #f4c99a; color: #9a4b0b; }
+details { margin-top: .5rem; }
+details summary { cursor: pointer; font-weight: 700; color: var(--rojo-osc); font-size: .9rem; }
+.h-detalle { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .6rem 1.4rem; margin-top: .5rem; }
+.h-lista ul { margin: .2rem 0 0; padding-left: 1.1rem; color: var(--texto-2); font-size: .92rem; }
+.fuentes { font-size: .8rem; color: var(--texto-2); }
+.fuentes a { color: var(--texto-2); }
+.tarjeta-h { background: #fff; border: 1px solid var(--linea); border-top: 5px solid var(--rojo); border-radius: var(--radio); padding: 1rem 1.2rem; margin-bottom: .8rem; }
+.tarjeta-h h4 { margin: 0 0 .3rem; font-family: var(--titulos); font-size: 1.1rem; }
+.tarjeta-h p { margin: .3rem 0; }
+.tarjeta-h ul { columns: 2; margin: .3rem 0; padding-left: 1.1rem; font-size: .92rem; }
+.nota-fuentes { margin-top: 1.6rem; font-size: .85rem; color: var(--texto-2); }
+@media (max-width: 600px) {
+  .linea-tiempo::before { left: 6px; }
+  .hito { grid-template-columns: 1fr; gap: .3rem; padding-left: 28px; }
+  .hito::before { left: 0; }
+  .hito-anio { text-align: left; }
+  .tarjeta-h ul { columns: 1; }
+}

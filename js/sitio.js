@@ -1,5 +1,5 @@
 // Sitio público: lee la plantilla, el calendario, la tabla y el histórico.
-import { iniciar, listar, obtener, config, DEMO } from './datos.js';
+import { iniciar, listar, obtener, config, historia, DEMO } from './datos.js';
 import { esc, clp, fechaCorta, hoy, iniciales } from './util.js';
 
 const $ = id => document.getElementById(id);
@@ -34,9 +34,10 @@ async function cargar() {
   await iniciar();
   if (DEMO) $('banda-demo').innerHTML = '<div class="demo-banda">Modo demo: los datos se guardan solo en este navegador.</div>';
 
-  const [cfg, foto, plantilla, partidos, tabla, historico] = await Promise.all([
-    config(), obtener('sitio', 'foto'), listar('plantilla'), listar('partidos'), listar('tabla'), listar('historico'),
+  const [cfg, foto, plantilla, partidos, tabla, historico, hitos] = await Promise.all([
+    config(), obtener('sitio', 'foto'), listar('plantilla'), listar('partidos'), listar('tabla'), listar('historico'), historia(),
   ]);
+  pintarHistoria(hitos);
 
   // datos generales
   const lnb = cfg.lnbUrl || 'https://www.lnbchile.cl';
@@ -109,6 +110,38 @@ async function cargar() {
       </div>
     </article>`;
   }).join('') || vacio('Aún no hay plantillas históricas cargadas.');
+}
+
+const ESTRELLA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+const lineas = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
+const lista = (titulo, t) => lineas(t).length ? `<div class="h-lista"><b>${titulo}</b><ul>${lineas(t).map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '';
+const enlaces = t => lineas(t).map(u => { try { return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`; } catch { return ''; } }).join(' · ');
+
+function pintarHistoria(hitos) {
+  const tiempo = hitos.filter(h => Number(h.orden)).sort((a, b) => Number(a.orden) - Number(b.orden) || String(a.fecha || '').localeCompare(String(b.fecha || '')));
+  const titulos = tiempo.filter(h => h.tipo === 'Campeonato');
+  const estrellas = titulos.filter(h => h.estrella);
+  $('sub-historia').textContent = tiempo.length ? `${tiempo[0].anio} – ${tiempo[tiempo.length - 1].anio}` : '';
+  $('estrellas').innerHTML = titulos.length ? titulos.map(h => `
+    <div class="estrella ${h.estrella ? '' : 'menor'}" title="${esc(h.titulo)}">${ESTRELLA}<b>${esc(h.anio)}</b><span>${esc(h.competencia || '')}</span></div>`).join('')
+    + `<p class="sub estrellas-total">${estrellas.length} estrellas de campeón de Chile</p>` : '';
+  $('linea-tiempo').innerHTML = tiempo.map(h => `
+    <article class="hito tipo-${esc(String(h.tipo || '').toLowerCase())}">
+      <div class="hito-anio">${esc(h.anio)}</div>
+      <div class="hito-cuerpo">
+        <span class="etiqueta">${esc(h.tipo || '')}</span>${h.verificar ? ' <span class="etiqueta revisar">Por confirmar</span>' : ''}
+        <h3>${h.tipo === 'Campeonato' && h.estrella ? ESTRELLA : ''}${esc(h.titulo)}</h3>
+        ${h.resultado ? `<p class="hito-res">${h.rival ? 'vs ' + esc(h.rival) + ' · ' : ''}${esc(h.resultado)}</p>` : ''}
+        <p>${esc(h.texto || '')}</p>
+        ${lineas(h.jugadores).length || lineas(h.cuerpoTecnico).length || lineas(h.dirigentes).length || h.notas || h.fuentes ? `<details><summary>Plantel, cuerpo técnico y fuentes</summary>
+          <div class="h-detalle">${lista('Jugadores', h.jugadores)}${lista('Cuerpo técnico', h.cuerpoTecnico)}${lista('Dirigentes', h.dirigentes)}</div>
+          ${h.notas ? `<p class="sub">${esc(h.notas)}</p>` : ''}${h.fuentes ? `<p class="fuentes">Fuentes: ${enlaces(h.fuentes)}</p>` : ''}</details>` : ''}
+      </div>
+    </article>`).join('') || '<div class="vacio">Pronto publicaremos la historia del club.</div>';
+  const tarjeta = h => `<div class="tarjeta-h"><h4>${esc(h.titulo)}</h4><p>${esc(h.texto || '')}</p>
+    ${lista('', h.dirigentes) || lista('', h.jugadores)}${h.fuentes ? `<p class="fuentes">Fuentes: ${enlaces(h.fuentes)}</p>` : ''}</div>`;
+  $('recintos').innerHTML = hitos.filter(h => h.tipo === 'Recinto').map(tarjeta).join('') || '<div class="vacio">Sin datos.</div>';
+  $('dirigentes').innerHTML = hitos.filter(h => !Number(h.orden) && ['Directiva', 'Figura'].includes(h.tipo)).map(tarjeta).join('') || '<div class="vacio">Sin datos.</div>';
 }
 
 cargar().catch(e => { console.error(e); document.body.insertAdjacentHTML('afterbegin', '<div class="demo-banda">No se pudieron cargar los datos. Intenta recargar la página.</div>'); });

@@ -21,6 +21,7 @@ igual que YourLift.
 | Gastos | Balones, comida, viajes, staff, agua, luz, gas, internet, arriendos y contratos… con proveedor, N° de documento y estado (pagado / por pagar). «Repetir cada mes» crea de una vez las cuotas de un contrato |
 | Socios y cuotas | Valor de la cuota, socios, grilla de meses pagados (clic para registrar), envío del enlace de acceso al correo |
 | Jugadores | Plantilla y proyección, sueldo, meses de contrato → total del contrato, pagado y saldo; pago de cada mes |
+| Historia del club | Línea de tiempo con campeonatos (estrellas), temporadas, representación internacional, recintos, dirigentes y figuras. «Cargar historia investigada» copia `datos/historia.json` para corregirla y completarla |
 | Calendario, Tabla general, Plantillas históricas, Sitio y foto | Lo que se ve en el sitio público. «Archivar plantilla actual» guarda la temporada en el histórico |
 | Usuarios del panel | Crear cuentas y darles rol |
 

@@ -34,6 +34,10 @@ const servidor = http.createServer((req, res) => {
   await pagina.goto(base + 'index.html');
   await pagina.waitForSelector('#grilla-plantilla .vacio');
   afirmar(await pagina.locator('.jugador').count() === 0, 'sitio vacío por defecto');
+  await pagina.waitForSelector('#linea-tiempo .hito');
+  afirmar(await pagina.locator('#estrellas .estrella:not(.menor)').count() === 4, 'cuatro estrellas de campeón');
+  afirmar(await pagina.locator('#recintos .tarjeta-h').count() >= 2, 'recintos');
+  await foto('0-historia');
   await pagina.evaluate(() => localStorage.clear());
 
   // con datos de muestra
@@ -124,6 +128,9 @@ const servidor = http.createServer((req, res) => {
     await pagina.click(`[data-sec=${sec}]`);
     await pagina.waitForSelector('.cabecera');
   }
+  await pagina.click('[data-sec=historia]');
+  await pagina.click('#btn-importar');
+  await pagina.waitForSelector('text=Tricampeón de la Liga Nacional');
   await pagina.click('[data-sec=historico]');
   await pagina.click('#btn-archivar');
   await pagina.click('.modal button[type=submit]');

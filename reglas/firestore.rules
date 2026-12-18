@@ -19,6 +19,7 @@ service cloud.firestore {
     match /partidos/{id} { allow read: if true; allow write: if esPanel(); }
     match /tabla/{id} { allow read: if true; allow write: if esPanel(); }
     match /historico/{id} { allow read: if true; allow write: if esPanel(); }
+    match /historia/{id} { allow read: if true; allow write: if esPanel(); }
 
     // privado: finanzas
     match /jugadores_sueldo/{id} { allow read, write: if esAdmin(); }

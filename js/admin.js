@@ -2,7 +2,7 @@
 // Roles: 'administrador' ve todo (finanzas incluidas); 'editor' solo lo deportivo y el sitio.
 import {
   iniciar, DEMO, alCambiarUsuario, entrar, salir, rolDe, listar, obtener, guardar, borrar,
-  config, marcarCuota, crearUsuarioPanel, enviarEnlaceSocio, reiniciarDemo,
+  config, marcarCuota, crearUsuarioPanel, enviarEnlaceSocio, reiniciarDemo, historiaBase,
 } from './datos.js';
 import {
   esc, clp, hoy, periodoActual, periodoDe, nombrePeriodo, periodosDelAnio, MESES, MESES_CORTOS,
@@ -659,6 +659,36 @@ const SIMPLES = {
     nombre: t => t.equipo,
     ayuda: 'Copia la tabla oficial desde LNB Chile. El equipo que diga «Español» se destaca en el sitio.',
   },
+  historia: {
+    titulo: 'Historia del club', col: 'historia', nuevo: 'Nuevo hito',
+    campos: [
+      { k: 'orden', label: 'Año (para ordenar)', tipo: 'number', ayuda: 'Ej: 2017. Deja 0 para recintos, dirigentes o figuras sin año.' },
+      { k: 'anio', label: 'Año o temporada (como se muestra)', placeholder: '2016-17' },
+      { k: 'tipo', label: 'Tipo', tipo: 'select', opciones: ['Campeonato', 'Hito', 'Temporada', 'Internacional', 'Recinto', 'Directiva', 'Figura'] },
+      { k: 'fecha', label: 'Fecha exacta', tipo: 'date' },
+      { k: 'titulo', label: 'Título', req: true, ancho: true },
+      { k: 'competencia', label: 'Competencia' },
+      { k: 'rival', label: 'Rival en la final' },
+      { k: 'resultado', label: 'Resultado', ancho: true },
+      { k: 'estrella', label: '', tipo: 'checkbox', texto: 'Cuenta como estrella (título de campeón de Chile)' },
+      { k: 'verificar', label: '', tipo: 'checkbox', texto: 'Dato por confirmar' },
+      { k: 'texto', label: 'Descripción', tipo: 'textarea', filas: 4 },
+      { k: 'jugadores', label: 'Jugadores (uno por línea)', tipo: 'textarea', filas: 5 },
+      { k: 'cuerpoTecnico', label: 'Cuerpo técnico (uno por línea)', tipo: 'textarea', filas: 2 },
+      { k: 'dirigentes', label: 'Dirigentes (uno por línea)', tipo: 'textarea', filas: 2 },
+      { k: 'notas', label: 'Notas', tipo: 'textarea', filas: 2 },
+      { k: 'fuentes', label: 'Fuentes (un enlace por línea)', tipo: 'textarea', filas: 2 },
+    ],
+    def: () => ({ tipo: 'Hito', orden: new Date().getFullYear(), anio: String(new Date().getFullYear()) }),
+    orden: (a, b) => (Number(a.orden) || 9999) - (Number(b.orden) || 9999),
+    cols: ['Año', 'Tipo', 'Título', 'Estado'],
+    fila: h => [`<b>${esc(h.anio || '—')}</b>`, `<span class="chip">${esc(h.tipo || '')}</span>`,
+      `${esc(h.titulo)}${h.resultado ? `<div class="desc">${esc(h.resultado)}</div>` : ''}`,
+      `${h.estrella ? '<span class="chip" style="background:#fff7cc">Estrella</span> ' : ''}${h.verificar ? '<span class="chip" style="background:#fff3e6">Por confirmar</span>' : ''}`],
+    nombre: h => `«${h.titulo}»`,
+    extra: '<button class="btn sec" id="btn-importar">Cargar historia investigada</button>',
+    ayuda: 'Mientras esta lista esté vacía, el sitio muestra la historia investigada que trae el sitio. Al cargarla aquí la puedes corregir y completar.',
+  },
   historico: {
     titulo: 'Plantillas históricas', col: 'historico', nuevo: 'Nueva temporada',
     campos: [
@@ -696,6 +726,15 @@ async function verSimple(clave) {
     verSimple(clave);
   };
   if ($('btn-archivar')) $('btn-archivar').onclick = () => archivarPlantilla();
+  if ($('btn-importar')) $('btn-importar').onclick = async () => {
+    const base = await historiaBase();
+    const nuevos = base.filter(h => !lista.some(x => x.id === h.id));
+    if (!nuevos.length) { avisar('La historia investigada ya está cargada'); return; }
+    if (!await confirmar(`¿Cargar ${nuevos.length} hitos de la historia investigada? Los que ya editaste no se tocan.`)) return;
+    for (const h of nuevos) await guardar('historia', h.id, h);
+    avisar(`${nuevos.length} hitos cargados`);
+    verSimple(clave);
+  };
   caja().onclick = async e => {
     const d = e.target.closest('button')?.dataset || {};
     const x = lista.find(y => y.id === (d.editar || d.borrar));
@@ -809,7 +848,7 @@ async function verUsuarios() {
 const SECCIONES = {
   resumen: verResumen, ingresos: () => verMovimientos('ingresos'), gastos: () => verMovimientos('gastos'),
   socios: verSocios, jugadores: verJugadores, calendario: () => verSimple('calendario'),
-  tabla: () => verSimple('tabla'), historico: () => verSimple('historico'), sitio: verSitio, usuarios: verUsuarios,
+  tabla: () => verSimple('tabla'), historia: () => verSimple('historia'), historico: () => verSimple('historico'), sitio: verSitio, usuarios: verUsuarios,
 };
 const SOLO_ADMIN = ['resumen', 'ingresos', 'gastos', 'socios', 'usuarios'];
 

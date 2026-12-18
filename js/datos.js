@@ -94,6 +94,18 @@ export async function borrar(col, id) {
   await fb.fs.deleteDoc(fb.fs.doc(fb.db, col, id));
 }
 
+/** Historia investigada que trae el sitio (datos/historia.json). */
+export async function historiaBase() {
+  const r = await fetch(new URL('../datos/historia.json', import.meta.url));
+  return r.ok ? r.json() : [];
+}
+
+/** La historia guardada; si aún no se ha cargado ninguna, la que trae el sitio. */
+export async function historia() {
+  const guardada = await listar('historia').catch(() => []);
+  return guardada.length ? guardada : historiaBase();
+}
+
 export async function config() {
   return (await obtener('sitio', 'config')) || {};
 }
