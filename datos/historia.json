@@ -15,8 +15,8 @@
   "anio": "1979",
   "tipo": "Hito",
   "titulo": "Fundador de la Dimayor",
-  "texto": "Español de Talca es uno de los clubes fundadores de la División Mayor del Básquetbol de Chile (Dimayor), liga en la que participó durante 31 temporadas.",
-  "fuentes": "https://es.wikipedia.org/wiki/Club_Deportivo_Espa%C3%B1ol_de_Talca"
+  "texto": "Español de Talca es uno de los clubes fundadores de la División Mayor del Básquetbol de Chile (Dimayor) en 1979. Participó en ella ininterrumpidamente hasta 2009 y, según el sitio oficial del club, es el club con más temporadas disputadas en la máxima categoría del básquetbol profesional chileno.",
+  "fuentes": "https://xn--espaoldetalca-lkb.cl/historia/\nhttps://es.wikipedia.org/wiki/Club_Deportivo_Espa%C3%B1ol_de_Talca"
  },
  {
   "id": "h1980",
@@ -97,7 +97,7 @@
   "tipo": "Hito",
   "titulo": "Retiro de la Dimayor",
   "texto": "El 29 de diciembre de 2009, junto a otros tres clubes, Español de Talca se retira de la Dimayor en protesta por su manejo administrativo y se suma a la nueva Liga Nacional de Básquetbol.",
-  "fuentes": "https://es.wikipedia.org/wiki/Club_Deportivo_Espa%C3%B1ol_de_Talca"
+  "fuentes": "https://xn--espaoldetalca-lkb.cl/historia/\nhttps://es.wikipedia.org/wiki/Club_Deportivo_Espa%C3%B1ol_de_Talca"
  },
  {
   "id": "h2010",
@@ -151,10 +151,10 @@
   "titulo": "Tricampeón de la Liga Nacional",
   "rival": "Osorno Básquetbol",
   "resultado": "4-2 en la final (75-66 en el sexto juego)",
-  "texto": "Tras perder los dos primeros partidos, Español ganó cuatro seguidos y cerró la serie 4-2 como local con un 75-66. Dwight McCombs anotó 19 puntos, tomó 21 rebotes y puso 5 tapones en el partido decisivo. Alrededor de esa época el club pasó a llamarse Municipal Español de Talca, con apoyo de la Municipalidad.",
+  "texto": "Tras perder los dos primeros partidos, Español ganó cuatro seguidos y cerró la serie 4-2 como local con un 75-66. Dwight McCombs anotó 19 puntos, tomó 21 rebotes y puso 5 tapones en el partido decisivo. Alrededor de esa época el club pasó a llamarse Municipal Español de Talca, con apoyo de la Municipalidad. Con este título, el sitio oficial lo destaca como el club más laureado de la Liga Nacional, con tres campeonatos.",
   "jugadores": "Francisco Bravo (capitán)\nSamuel Bravo\nPablo Barraza\nEduardo Sepúlveda\nDwight McCombs (EE.UU.)",
   "cuerpoTecnico": "Gabriel Schamberger (entrenador, Argentina)",
-  "fuentes": "https://www.emol.com/noticias/Deportes/2017/05/06/857223/En-una-electrizante-final-Espanol-de-Talca-derroto-a-Osorno-y-se-alzo-como-campeon-de-la-Liga-Nacional-de-Basquetbol.html\nhttps://www.latercera.com/noticia/espanol-talca-se-titula-campeon-la-liga-nacional-basquetbol/\nhttps://www.t13.cl/noticia/deportes13/polideportivo/espanol-talca-supera-osorno-y-se-corona-campeon-liga-nacional-basquetbol"
+  "fuentes": "https://www.emol.com/noticias/Deportes/2017/05/06/857223/En-una-electrizante-final-Espanol-de-Talca-derroto-a-Osorno-y-se-alzo-como-campeon-de-la-Liga-Nacional-de-Basquetbol.html\nhttps://www.latercera.com/noticia/espanol-talca-se-titula-campeon-la-liga-nacional-basquetbol/\nhttps://www.t13.cl/noticia/deportes13/polideportivo/espanol-talca-supera-osorno-y-se-corona-campeon-liga-nacional-basquetbol\nhttps://xn--espaoldetalca-lkb.cl/historia/"
  },
  {
   "id": "h2019",
@@ -242,5 +242,23 @@
   "texto": "La familia Bravo Barraza es leyenda del básquetbol del Maule: Samuel Bravo (padre) fue campeón en 1981 y sus hijos Samuel y Francisco «Tachuela» Bravo fueron pilares del título de 2017 (Francisco también en 2010). Pablo Barraza, sobrino de Julio Barraza (campeón 1981), fue campeón en 2017. Entre los extranjeros destacados figuran Stanley Robinson y Tyran Walker.",
   "jugadores": "Samuel Bravo (padre)\nSamuel Bravo\nFrancisco «Tachuela» Bravo\nJulio Barraza\nPablo Barraza\nStanley Robinson (EE.UU.)\nTyran Walker (EE.UU.)",
   "fuentes": "https://canchalatina.com/2018/01/27/el-baloncesto-en-talca-es-espanol/\nhttps://es.wikipedia.org/wiki/Club_Deportivo_Espa%C3%B1ol_de_Talca\nhttps://en.wikipedia.org/wiki/Espa%C3%B1ol_de_Talca"
+ },
+ {
+  "id": "hsede",
+  "orden": 0,
+  "anio": "",
+  "tipo": "Recinto",
+  "titulo": "Sede del club",
+  "texto": "La sede institucional del club está en Cuatro Sur 1419, Talca. Ahí se citan las asambleas de socios y las reuniones de apoderados de las series menores.",
+  "fuentes": "https://xn--espaoldetalca-lkb.cl/contacto/\nhttps://xn--espaoldetalca-lkb.cl/detalle-noticia/14/1/Reuni%C3%B3n+Series+Menores"
+ },
+ {
+  "id": "hmenores",
+  "orden": 2019,
+  "anio": "2019",
+  "tipo": "Hito",
+  "titulo": "Series menores",
+  "texto": "El club mantiene categorías formativas sub 13, sub 15, sub 17 y sub 19, la cantera de la proyección del Español. En agosto de 2019 el presidente citó a reunión a los apoderados de todas las series en la sede.",
+  "fuentes": "https://xn--espaoldetalca-lkb.cl/menores/\nhttps://xn--espaoldetalca-lkb.cl/detalle-noticia/14/1/Reuni%C3%B3n+Series+Menores"
  }
 ]
