@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Municipal Español de Talca · Básquetbol</title>
+  <meta name="description" content="Sitio oficial del Municipal Español de Talca: plantilla, calendario, tabla general, proyección y socios.">
+  <meta name="theme-color" content="#ec1b22">
+  <link rel="icon" href="img/escudo.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div id="banda-demo"></div>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="#inicio"><img src="img/escudo.png" alt="Escudo"><span class="nombre">Municipal Español<small>de Talca · Básquetbol</small></span></a>
+      <button class="boton-menu" id="boton-menu" aria-label="Abrir menú">☰</button>
+      <nav class="menu" id="menu">
+        <a href="#plantilla">Plantilla</a>
+        <a href="#proyeccion">Proyección</a>
+        <a href="#calendario">Calendario</a>
+        <a href="#tabla">Tabla</a>
+        <a href="#socios">Socios</a>
+        <a href="#historia">Historia</a>
+        <a href="#" id="link-lnb-menu" target="_blank" rel="noopener">Estadísticas ↗</a>
+        <a href="socio.html" class="destacado">Portal socio</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="portada" id="inicio">
+    <div class="bandera" aria-hidden="true"></div>
+    <div class="contenedor">
+      <div>
+        <h1>Municipal Español <span>de Talca</span></h1>
+        <p class="lema" id="lema">Básquetbol · Liga Nacional · Temporada</p>
+        <div class="acciones">
+          <a class="btn" href="#calendario">Ver calendario</a>
+          <a class="btn sec" href="socio.html">Hazte socio</a>
+        </div>
+        <div class="proximo" id="proximo"></div>
+      </div>
+      <div class="foto vacia" id="foto-portada" role="img" aria-label="Foto de la plantilla"></div>
+    </div>
+  </section>
+
+  <section class="bloque" id="plantilla">
+    <div class="contenedor">
+      <div class="titulo-seccion"><h2>Plantilla</h2><p class="sub" id="sub-plantilla"></p></div>
+      <div id="foto-plantilla"></div>
+      <div class="grilla" id="grilla-plantilla"></div>
+    </div>
+  </section>
+
+  <section class="bloque gris" id="proyeccion">
+    <div class="contenedor">
+      <div class="titulo-seccion"><h2>Proyección</h2><p class="sub">Nuestros atletas menores, el futuro del club.</p></div>
+      <div class="grilla" id="grilla-proyeccion"></div>
+    </div>
+  </section>
+
+  <section class="bloque" id="calendario">
+    <div class="contenedor dos-col">
+      <div>
+        <div class="titulo-seccion"><h2>Calendario</h2></div>
+        <div class="partidos" id="lista-partidos"></div>
+      </div>
+      <div>
+        <div class="titulo-seccion"><h2>Próximos rivales</h2></div>
+        <div class="rivales" id="proximos-rivales"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque gris" id="tabla">
+    <div class="contenedor">
+      <div class="titulo-seccion"><h2>Tabla general</h2><a href="#" id="link-lnb-tabla" target="_blank" rel="noopener">Ver en LNB Chile ↗</a></div>
+      <div class="tabla-wrap">
+        <table class="tabla">
+          <thead><tr><th>#</th><th class="eq">Equipo</th><th>PJ</th><th>PG</th><th>PP</th><th>Pts</th></tr></thead>
+          <tbody id="cuerpo-tabla"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="socios">
+    <div class="contenedor">
+      <div class="titulo-seccion"><h2>Socios</h2></div>
+      <div class="socios-grid">
+        <div class="cifra"><div class="n" id="n-socios">—</div><div class="l">Socios activos</div></div>
+        <div class="cifra"><div class="n" id="valor-cuota">—</div><div class="l">Cuota mensual</div></div>
+        <div class="llamado">
+          <p id="texto-socios" style="margin:0">Hazte socio y apoya al Español.</p>
+          <div><a class="btn amarillo" href="socio.html">Pagar mi cuota</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque gris" id="historia">
+    <div class="contenedor">
+      <div class="titulo-seccion"><h2>Plantillas históricas</h2></div>
+      <div class="temporadas" id="temporadas"></div>
+    </div>
+  </section>
+
+  <section class="bloque estadisticas" id="estadisticas">
+    <div class="contenedor">
+      <div class="titulo-seccion"><h2>Estadísticas</h2></div>
+      <p>Puntos, rebotes, asistencias y el detalle de cada partido están en el sitio oficial de la Liga Nacional de Básquetbol.</p>
+      <a class="btn rojo" href="#" id="link-lnb" target="_blank" rel="noopener">Ver estadísticas en LNB Chile ↗</a>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <span style="display:flex;align-items:center;gap:1rem"><img src="img/logo.png" alt="Municipal Español de Talca"><span id="pie-nombre">Municipal Español de Talca</span></span>
+      <span><a href="#" id="link-instagram" target="_blank" rel="noopener">Instagram</a> · <a href="admin.html">Administración</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/sitio.js"></script>
+</body>
+</html>

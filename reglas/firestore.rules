@@ -1,0 +1,45 @@
+rules_version = '2';
+// Reglas de Firestore del Municipal Español de Talca.
+//  - Lo deportivo (plantilla, partidos, tabla, histórico, sitio) es público para leer.
+//  - Finanzas, sueldos y socios: solo rol 'administrador'.
+//  - Cada socio puede leer su propia ficha y sus cuotas (por su correo verificado).
+//  - Las cuotas pagadas por Mercado Pago las escribe la Cloud Function (con permisos de servidor).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logueado() { return request.auth != null; }
+    function ficha() { return get(/databases/$(database)/documents/admins/$(request.auth.uid)).data; }
+    function esPanel() { return logueado() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function esAdmin() { return esPanel() && ficha().rol == 'administrador'; }
+    function miCorreo() { return request.auth.token.email.lower(); }
+    function correoVerificado() { return logueado() && request.auth.token.email_verified == true; }
+
+    // público
+    match /sitio/{id} { allow read: if true; allow write: if esPanel(); }
+    match /plantilla/{id} { allow read: if true; allow write: if esPanel(); }
+    match /partidos/{id} { allow read: if true; allow write: if esPanel(); }
+    match /tabla/{id} { allow read: if true; allow write: if esPanel(); }
+    match /historico/{id} { allow read: if true; allow write: if esPanel(); }
+
+    // privado: finanzas
+    match /jugadores_sueldo/{id} { allow read, write: if esAdmin(); }
+    match /pagosSueldo/{id} { allow read, write: if esAdmin(); }
+    match /gastos/{id} { allow read, write: if esAdmin(); }
+    match /ingresos/{id} { allow read, write: if esAdmin(); }
+
+    // socios: el administrador todo; el socio solo lo suyo
+    match /socios/{id} {
+      allow read: if esAdmin() || (correoVerificado() && resource.data.email == miCorreo());
+      allow write: if esAdmin();
+    }
+    match /pagosCuota/{id} {
+      allow read: if esAdmin() || (correoVerificado() && resource.data.email == miCorreo());
+      allow write: if esAdmin();
+    }
+
+    // usuarios del panel
+    match /admins/{uid} {
+      allow read: if (logueado() && request.auth.uid == uid) || esAdmin();
+      allow write: if esAdmin();
+    }
+  }
+}

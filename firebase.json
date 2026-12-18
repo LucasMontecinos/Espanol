@@ -1,0 +1,13 @@
+{
+  "firestore": {
+    "rules": "reglas/firestore.rules"
+  },
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs22"
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "reglas/**", "functions/**", "pruebas/**", "**/.*", "**/node_modules/**", "*.md"]
+  }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Administración · Municipal Español de Talca</title>
+  <link rel="icon" href="img/escudo.png">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div id="banda-demo"></div>
+
+  <div class="ingreso oculto" id="pantalla-ingreso">
+    <form id="f-ingreso">
+      <img src="img/logo.png" alt="Municipal Español de Talca" style="width:150px;margin:0 auto .6rem">
+      <h1>Administración</h1>
+      <p>Ingresa con tu cuenta del club.</p>
+      <label for="i-email">Correo</label>
+      <input id="i-email" type="email" required autocomplete="username">
+      <label for="i-clave" style="margin-top:.8rem">Contraseña</label>
+      <input id="i-clave" type="password" autocomplete="current-password">
+      <p class="ayuda" id="i-msg"></p>
+      <button class="btn" type="submit" style="width:100%;justify-content:center;margin-top:.8rem">Entrar</button>
+    </form>
+  </div>
+
+  <div class="panel oculto" id="pantalla-panel">
+    <aside class="lateral" id="lateral">
+      <div class="marca"><img src="img/escudo.png" alt="" class="escudo-img"><span>Panel Español</span></div>
+      <div class="grupo solo-admin">Finanzas</div>
+      <button class="nav solo-admin" data-sec="resumen">📊 Resumen</button>
+      <button class="nav solo-admin" data-sec="ingresos">💰 Ingresos</button>
+      <button class="nav solo-admin" data-sec="gastos">🧾 Gastos</button>
+      <button class="nav solo-admin" data-sec="socios">🎟️ Socios y cuotas</button>
+      <div class="grupo">Club</div>
+      <button class="nav" data-sec="jugadores">🏀 Jugadores</button>
+      <button class="nav" data-sec="calendario">📅 Calendario</button>
+      <button class="nav" data-sec="tabla">🏆 Tabla general</button>
+      <button class="nav" data-sec="historico">📚 Plantillas históricas</button>
+      <button class="nav" data-sec="sitio">⚙️ Sitio y foto</button>
+      <button class="nav solo-admin" data-sec="usuarios">🔐 Usuarios del panel</button>
+      <div class="usuario">
+        <div id="u-email"></div>
+        <div id="u-rol" class="chip" style="margin-top:.3rem"></div><br>
+        <a class="btn sec peq" href="index.html" target="_blank">Ver sitio ↗</a>
+        <button class="btn sec peq" id="btn-salir">Salir</button>
+      </div>
+    </aside>
+    <main class="principal">
+      <button class="btn sec peq menu-movil" id="btn-menu">☰ Menú</button>
+      <div id="seccion"></div>
+    </main>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

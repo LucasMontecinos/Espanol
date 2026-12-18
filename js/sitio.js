@@ -1,0 +1,114 @@
+// Sitio público: lee la plantilla, el calendario, la tabla y el histórico.
+import { iniciar, listar, obtener, config, DEMO } from './datos.js';
+import { esc, clp, fechaCorta, hoy, iniciales } from './util.js';
+
+const $ = id => document.getElementById(id);
+const NUESTRO = /espa[ñn]ol/i;
+
+$('boton-menu').onclick = () => $('menu').classList.toggle('abierto');
+$('menu').onclick = e => { if (e.target.tagName === 'A') $('menu').classList.remove('abierto'); };
+
+function tarjetaJugador(j) {
+  const foto = j.foto ? `<img src="${esc(j.foto)}" alt="${esc(j.nombre)}" loading="lazy">` : esc(iniciales(j.nombre));
+  return `<article class="jugador">
+    <div class="retrato">${foto}</div>
+    ${j.numero !== '' && j.numero != null ? `<div class="numero">${esc(j.numero)}</div>` : ''}
+    <div class="datos"><div class="nombre">${esc(j.nombre)}</div><div class="pos">${esc(j.posicion || '')}</div></div>
+  </article>`;
+}
+
+const porNumero = (a, b) => (Number(a.numero) || 999) - (Number(b.numero) || 999);
+const vacio = t => `<div class="vacio">${t}</div>`;
+
+function textoCondicion(p) {
+  return p.condicion === 'visita' ? 'Visita' : 'Local';
+}
+
+function marcador(p) {
+  if (p.pts === '' || p.pts == null || p.ptsRival === '' || p.ptsRival == null) return '';
+  const g = Number(p.pts) > Number(p.ptsRival);
+  return `<span class="marcador ${g ? 'g' : 'p'}">${g ? 'G' : 'P'} ${esc(p.pts)}-${esc(p.ptsRival)}</span>`;
+}
+
+async function cargar() {
+  await iniciar();
+  if (DEMO) $('banda-demo').innerHTML = '<div class="demo-banda">Modo demo: datos de ejemplo guardados solo en este navegador.</div>';
+
+  const [cfg, foto, plantilla, partidos, tabla, historico] = await Promise.all([
+    config(), obtener('sitio', 'foto'), listar('plantilla'), listar('partidos'), listar('tabla'), listar('historico'),
+  ]);
+
+  // datos generales
+  const lnb = cfg.lnbUrl || 'https://www.lnbchile.cl';
+  for (const id of ['link-lnb', 'link-lnb-menu', 'link-lnb-tabla']) $(id).href = lnb;
+  if (cfg.instagram) $('link-instagram').href = cfg.instagram; else $('link-instagram').style.display = 'none';
+  $('lema').textContent = `Básquetbol · Liga Nacional · Temporada ${cfg.temporada || new Date().getFullYear()}`;
+  if (cfg.nombreClub) $('pie-nombre').textContent = cfg.nombreClub;
+  $('n-socios').textContent = cfg.sociosActivos ?? 0;
+  $('valor-cuota').textContent = cfg.cuotaMensual ? clp(cfg.cuotaMensual) : '—';
+  if (cfg.textoSocios) $('texto-socios').textContent = cfg.textoSocios;
+
+  // foto de la plantilla actual
+  if (foto?.img) {
+    $('foto-portada').style.backgroundImage = `url("${foto.img}")`;
+    $('foto-portada').classList.remove('vacia');
+    $('foto-plantilla').innerHTML = `<div class="foto-plantilla"><img src="${esc(foto.img)}" alt="Plantilla ${esc(cfg.temporada || '')}"></div>`;
+  }
+
+  // plantilla y proyección
+  const primer = plantilla.filter(j => j.categoria !== 'proyeccion').sort(porNumero);
+  const proy = plantilla.filter(j => j.categoria === 'proyeccion').sort(porNumero);
+  $('sub-plantilla').textContent = `Temporada ${cfg.temporada || ''} · ${primer.length} jugadores`;
+  $('grilla-plantilla').innerHTML = primer.map(tarjetaJugador).join('') || vacio('Pronto publicaremos la plantilla.');
+  $('grilla-proyeccion').innerHTML = proy.map(tarjetaJugador).join('') || vacio('Pronto publicaremos la proyección.');
+
+  // calendario
+  const orden = partidos.sort((a, b) => (a.fecha + (a.hora || '')).localeCompare(b.fecha + (b.hora || '')));
+  const h = hoy();
+  const proximos = orden.filter(p => p.fecha >= h && !(p.pts !== '' && p.pts != null));
+  $('lista-partidos').innerHTML = orden.map(p => `
+    <div class="partido">
+      <div class="fecha">${esc(fechaCorta(p.fecha))}<small>${esc(p.hora || '')}</small></div>
+      <div class="rival">${p.condicion === 'visita' ? '@ ' : 'vs '}${esc(p.rival)}
+        <small><span class="etiqueta ${p.condicion !== 'visita' ? 'local' : ''}">${textoCondicion(p)}</span> ${esc(p.lugar || '')} ${p.competencia ? '· ' + esc(p.competencia) : ''}</small></div>
+      <div>${marcador(p)}</div>
+    </div>`).join('') || vacio('El calendario se publicará pronto.');
+
+  $('proximos-rivales').innerHTML = proximos.slice(0, 4).map(p => `
+    <div class="rival-card">
+      <div class="cuando">${esc(fechaCorta(p.fecha))} · ${esc(p.hora || '')} · ${textoCondicion(p)}</div>
+      <div class="quien">${esc(p.rival)}</div>
+      <div class="sub">${esc(p.lugar || p.competencia || '')}</div>
+    </div>`).join('') || vacio('Sin partidos programados.');
+
+  const sig = proximos[0];
+  $('proximo').innerHTML = sig
+    ? `<small>Próximo partido</small>
+       <div class="vs">Español ${sig.condicion === 'visita' ? '@' : 'vs'} ${esc(sig.rival)}</div>
+       <div class="info">${esc(fechaCorta(sig.fecha))} · ${esc(sig.hora || '')} hrs<br>${esc(sig.lugar || textoCondicion(sig))}</div>`
+    : `<small>Temporada ${esc(cfg.temporada || '')}</small><div class="vs">¡Vamos Español!</div><div class="info">Sigue el calendario más abajo.</div>`;
+
+  // tabla general
+  const filas = tabla.sort((a, b) => (Number(a.orden) || 99) - (Number(b.orden) || 99) || (Number(b.pts) || 0) - (Number(a.pts) || 0));
+  $('cuerpo-tabla').innerHTML = filas.map((t, i) => `
+    <tr class="${NUESTRO.test(t.equipo) ? 'nuestro' : ''}">
+      <td>${i + 1}</td><td class="eq">${esc(t.equipo)}</td><td>${esc(t.pj ?? '')}</td><td>${esc(t.pg ?? '')}</td><td>${esc(t.pp ?? '')}</td><td><b>${esc(t.pts ?? '')}</b></td>
+    </tr>`).join('') || '<tr><td colspan="6">La tabla se publicará pronto.</td></tr>';
+
+  // plantillas históricas
+  const temps = historico.sort((a, b) => String(b.anio).localeCompare(String(a.anio)));
+  $('temporadas').innerHTML = temps.map(t => {
+    const nombres = String(t.integrantes || '').split('\n').map(s => s.trim()).filter(Boolean);
+    return `<article class="temporada">
+      <div class="img">${t.foto ? `<img src="${esc(t.foto)}" alt="${esc(t.titulo || t.anio)}" loading="lazy">` : esc(t.anio)}</div>
+      <div class="c">
+        <div class="anio">${esc(t.anio)}</div>
+        ${t.titulo ? `<div>${esc(t.titulo)}</div>` : ''}
+        ${t.logros ? `<div class="logro">🏆 ${esc(t.logros)}</div>` : ''}
+        ${nombres.length ? `<ul>${nombres.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+      </div>
+    </article>`;
+  }).join('') || vacio('Aún no hay plantillas históricas cargadas.');
+}
+
+cargar().catch(e => { console.error(e); document.body.insertAdjacentHTML('afterbegin', '<div class="demo-banda">No se pudieron cargar los datos. Intenta recargar la página.</div>'); });
