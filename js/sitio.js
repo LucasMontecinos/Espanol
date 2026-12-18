@@ -1,5 +1,5 @@
 // Sitio público: lee la plantilla, el calendario, la tabla y el histórico.
-import { iniciar, listar, obtener, config, historia, DEMO } from './datos.js';
+import { iniciar, listar, obtener, config, historia, plantillasHistoricas, DEMO } from './datos.js';
 import { esc, clp, fechaCorta, hoy, iniciales } from './util.js';
 
 const $ = id => document.getElementById(id);
@@ -35,12 +35,12 @@ async function cargar() {
   if (DEMO) $('banda-demo').innerHTML = '<div class="demo-banda">Modo demo: los datos se guardan solo en este navegador.</div>';
 
   const [cfg, foto, plantilla, partidos, tabla, historico, hitos] = await Promise.all([
-    config(), obtener('sitio', 'foto'), listar('plantilla'), listar('partidos'), listar('tabla'), listar('historico'), historia(),
+    config(), obtener('sitio', 'foto'), listar('plantilla'), listar('partidos'), listar('tabla'), plantillasHistoricas(), historia(),
   ]);
   pintarHistoria(hitos);
 
   // datos generales
-  const lnb = cfg.lnbUrl || 'https://www.lnbchile.cl';
+  const lnb = (cfg.lnbUrl && !/lnbchile\.cl/.test(cfg.lnbUrl)) ? cfg.lnbUrl : 'https://lnbchile.com/';
   for (const id of ['link-lnb', 'link-lnb-menu', 'link-lnb-tabla']) $(id).href = lnb;
   if (cfg.instagram) $('link-instagram').href = cfg.instagram; else $('enlaces-pie').innerHTML = '<a href="admin.html">Administración</a>';
   $('lema').textContent = `Básquetbol · Liga Nacional · Temporada ${cfg.temporada || new Date().getFullYear()}`;
@@ -97,16 +97,21 @@ async function cargar() {
     </tr>`).join('') || '<tr><td colspan="6">La tabla se publicará pronto.</td></tr>';
 
   // plantillas históricas
-  const temps = historico.sort((a, b) => String(b.anio).localeCompare(String(a.anio)));
+  const ordenT = t => Number(t.orden) || parseInt(String(t.anio).slice(-4).replace(/^(\d{2})$/, '20$1'), 10) || Number(String(t.anio).slice(0, 4)) || 0;
+  const temps = historico.sort((a, b) => ordenT(a) - ordenT(b));
   $('temporadas').innerHTML = temps.map(t => {
-    const nombres = String(t.integrantes || '').split('\n').map(s => s.trim()).filter(Boolean);
-    return `<article class="temporada">
-      <div class="img">${t.foto ? `<img src="${esc(t.foto)}" alt="${esc(t.titulo || t.anio)}" loading="lazy">` : esc(t.anio)}</div>
+    const nombres = lineas(t.integrantes);
+    const campeon = /campe[oó]n/i.test(t.logros || '') && !/por confirmar/i.test(t.logros || '');
+    return `<article class="temporada ${campeon ? 'campeona' : ''}">
+      ${t.foto ? `<div class="img"><img src="${esc(t.foto)}" alt="${esc(t.titulo || t.anio)}" loading="lazy"></div>` : ''}
       <div class="c">
-        <div class="anio">${esc(t.anio)}</div>
+        <div class="anio">${campeon ? ESTRELLA : ''}${esc(t.anio)}${t.verificar ? ' <span class="etiqueta revisar">Por confirmar</span>' : ''}</div>
         ${t.titulo ? `<div>${esc(t.titulo)}</div>` : ''}
         ${t.logros ? `<div class="logro">${esc(t.logros)}</div>` : ''}
+        ${t.entrenador ? `<div class="dt">Entrenador: ${esc(t.entrenador)}</div>` : ''}
         ${nombres.length ? `<ul>${nombres.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+        ${t.notas ? `<p class="sub nota-t">${esc(t.notas)}</p>` : ''}
+        ${t.fuentes ? `<p class="fuentes">Fuentes: ${enlaces(t.fuentes)}</p>` : ''}
       </div>
     </article>`;
   }).join('') || vacio('Aún no hay plantillas históricas cargadas.');

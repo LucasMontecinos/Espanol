@@ -226,3 +226,11 @@ details summary { cursor: pointer; font-weight: 700; color: var(--rojo-osc); fon
   .hito-anio { text-align: left; }
   .tarjeta-h ul { columns: 1; }
 }
+
+.temporada .anio { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+.temporada .anio svg { width: 22px; height: 22px; fill: var(--amarillo); stroke: #c9a800; }
+.temporada.campeona { border-top: 6px solid var(--amarillo); }
+.temporada .logro { font-weight: 700; font-size: .92rem; }
+.temporada .dt { font-size: .9rem; margin-top: .3rem; }
+.temporada .nota-t { font-size: .82rem; margin-top: .4rem; }
+.temporadas { align-items: start; }

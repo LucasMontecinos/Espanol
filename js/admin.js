@@ -2,7 +2,7 @@
 // Roles: 'administrador' ve todo (finanzas incluidas); 'editor' solo lo deportivo y el sitio.
 import {
   iniciar, DEMO, alCambiarUsuario, entrar, salir, rolDe, listar, obtener, guardar, borrar,
-  config, marcarCuota, crearUsuarioPanel, enviarEnlaceSocio, reiniciarDemo, historiaBase,
+  config, marcarCuota, crearUsuarioPanel, enviarEnlaceSocio, reiniciarDemo, historiaBase, plantillasBase,
 } from './datos.js';
 import {
   esc, clp, hoy, periodoActual, periodoDe, nombrePeriodo, periodosDelAnio, MESES, MESES_CORTOS,
@@ -692,19 +692,25 @@ const SIMPLES = {
   historico: {
     titulo: 'Plantillas históricas', col: 'historico', nuevo: 'Nueva temporada',
     campos: [
-      { k: 'anio', label: 'Año / temporada', req: true },
+      { k: 'anio', label: 'Año / temporada', req: true, placeholder: '2016-17' },
+      { k: 'orden', label: 'Año para ordenar', tipo: 'number', ayuda: 'Ej: 2017 para la temporada 2016-17.' },
       { k: 'titulo', label: 'Título', placeholder: 'Plantilla 2025' },
-      { k: 'logros', label: 'Logros', ancho: true, placeholder: 'Ej: Campeón Copa Chile' },
+      { k: 'entrenador', label: 'Entrenador' },
+      { k: 'logros', label: 'Campaña / logros', ancho: true, placeholder: 'Ej: Campeón de la Liga Nacional' },
       { k: 'integrantes', label: 'Integrantes (uno por línea)', tipo: 'textarea', filas: 8 },
+      { k: 'notas', label: 'Notas', tipo: 'textarea', filas: 2 },
+      { k: 'fuentes', label: 'Fuentes (un enlace por línea)', tipo: 'textarea', filas: 2 },
+      { k: 'verificar', label: '', tipo: 'checkbox', texto: 'Dato por confirmar' },
       { k: 'foto', label: 'Foto de la plantilla', tipo: 'img' },
     ],
-    def: () => ({ anio: String(new Date().getFullYear() - 1) }),
-    orden: (a, b) => String(b.anio).localeCompare(String(a.anio)),
+    def: () => ({ anio: String(new Date().getFullYear() - 1), orden: new Date().getFullYear() - 1 }),
+    orden: (a, b) => (Number(a.orden) || Number(String(a.anio).slice(0, 4)) || 0) - (Number(b.orden) || Number(String(b.anio).slice(0, 4)) || 0),
     cols: ['', 'Año', 'Título', 'Integrantes'],
-    fila: h => [fotoMini(h.foto, h.anio), `<b>${esc(h.anio)}</b>`, `${esc(h.titulo || '')}<div class="desc">${esc(h.logros || '')}</div>`,
+    fila: h => [fotoMini(h.foto, h.anio), `<b>${esc(h.anio)}</b>`, `${esc(h.titulo || '')}<div class="desc">${esc(h.logros || '')}</div>${h.entrenador ? `<div class="desc">DT: ${esc(h.entrenador)}</div>` : ''}`,
       String(h.integrantes || '').split('\n').filter(s => s.trim()).length + ' jugadores'],
     nombre: h => `la temporada ${h.anio}`,
-    extra: '<button class="btn sec" id="btn-archivar">Archivar plantilla actual</button>',
+    extra: '<button class="btn sec" id="btn-importar-pl">Cargar planteles investigados</button><button class="btn sec" id="btn-archivar">Archivar plantilla actual</button>',
+    ayuda: 'Mientras esta lista esté vacía, el sitio muestra los planteles investigados. Al cargarlos aquí los puedes corregir y completar.',
   },
 };
 
@@ -726,6 +732,15 @@ async function verSimple(clave) {
     verSimple(clave);
   };
   if ($('btn-archivar')) $('btn-archivar').onclick = () => archivarPlantilla();
+  if ($('btn-importar-pl')) $('btn-importar-pl').onclick = async () => {
+    const base = await plantillasBase();
+    const nuevos = base.filter(h => !lista.some(x => x.id === h.id));
+    if (!nuevos.length) { avisar('Los planteles investigados ya están cargados'); return; }
+    if (!await confirmar(`¿Cargar ${nuevos.length} temporadas investigadas? Las que ya editaste no se tocan.`)) return;
+    for (const h of nuevos) await guardar('historico', h.id, h);
+    avisar(`${nuevos.length} temporadas cargadas`);
+    verSimple(clave);
+  };
   if ($('btn-importar')) $('btn-importar').onclick = async () => {
     const base = await historiaBase();
     const nuevos = base.filter(h => !lista.some(x => x.id === h.id));
@@ -780,7 +795,7 @@ async function verSitio() {
       <form id="f-sitio" class="campos">
         <div><label>Nombre del club</label><input name="nombreClub" value="${esc(cfg.nombreClub || '')}"></div>
         <div><label>Temporada actual</label><input name="temporada" value="${esc(cfg.temporada || new Date().getFullYear())}"></div>
-        <div class="ancho"><label>Link de estadísticas (LNB Chile)</label><input name="lnbUrl" value="${esc(cfg.lnbUrl || 'https://www.lnbchile.cl')}"></div>
+        <div class="ancho"><label>Link de estadísticas (LNB Chile)</label><input name="lnbUrl" value="${esc(cfg.lnbUrl || 'https://lnbchile.com/')}"></div>
         <div class="ancho"><label>Link de pago de cuotas (Mercado Pago / Webpay)</label><input name="linkPago" value="${esc(cfg.linkPago || '')}" placeholder="https://mpago.la/..."><p class="ayuda">Se usa si el pago automático no está activado (ver README).</p></div>
         <div class="ancho"><label>Instagram</label><input name="instagram" value="${esc(cfg.instagram || '')}"></div>
         <div class="ancho"><label>Texto de la sección Socios</label><textarea name="textoSocios" rows="3">${esc(cfg.textoSocios || '')}</textarea></div>

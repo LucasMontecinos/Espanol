@@ -37,6 +37,7 @@ const servidor = http.createServer((req, res) => {
   await pagina.waitForSelector('#linea-tiempo .hito');
   afirmar(await pagina.locator('#estrellas .estrella:not(.menor)').count() === 4, 'cuatro estrellas de campeón');
   afirmar(await pagina.locator('#recintos .tarjeta-h').count() >= 2, 'recintos');
+  afirmar(await pagina.locator('#temporadas .temporada').count() >= 20, 'planteles por temporada');
   await foto('0-historia');
   await pagina.evaluate(() => localStorage.clear());
 
@@ -132,6 +133,8 @@ const servidor = http.createServer((req, res) => {
   await pagina.click('#btn-importar');
   await pagina.waitForSelector('text=Tricampeón de la Liga Nacional');
   await pagina.click('[data-sec=historico]');
+  await pagina.click('#btn-importar-pl');
+  await pagina.waitForSelector('text=DT: Gabriel Schamberger (Argentina)');
   await pagina.click('#btn-archivar');
   await pagina.click('.modal button[type=submit]');
   await pagina.waitForTimeout(300);

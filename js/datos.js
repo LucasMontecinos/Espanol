@@ -100,6 +100,18 @@ export async function historiaBase() {
   return r.ok ? r.json() : [];
 }
 
+/** Planteles por temporada investigados (datos/plantillas.json). */
+export async function plantillasBase() {
+  const r = await fetch(new URL('../datos/plantillas.json', import.meta.url));
+  return r.ok ? r.json() : [];
+}
+
+/** Planteles guardados; si aún no hay ninguno, los que trae el sitio. */
+export async function plantillasHistoricas() {
+  const guardadas = await listar('historico').catch(() => []);
+  return guardadas.length ? guardadas : plantillasBase();
+}
+
 /** La historia guardada; si aún no se ha cargado ninguna, la que trae el sitio. */
 export async function historia() {
   const guardada = await listar('historia').catch(() => []);
@@ -214,7 +226,7 @@ function sembrarDemo() {
   const anio = new Date().getFullYear();
   if (!new URLSearchParams(location.search).has('ejemplo')) {
     escribirDemo({ sitio: [{ id: 'config', nombreClub: 'Municipal Español de Talca', temporada: String(anio),
-      cuotaMensual: 0, lnbUrl: 'https://www.lnbchile.cl', linkPago: '', instagram: '', textoSocios: '', sociosActivos: 0 }] });
+      cuotaMensual: 0, lnbUrl: 'https://lnbchile.com/', linkPago: '', instagram: '', textoSocios: '', sociosActivos: 0 }] });
     return;
   }
   const p = periodoActual();
@@ -280,7 +292,7 @@ function sembrarDemo() {
   const tabla = equipos.map((e, i) => ({ id: 't' + i, equipo: e, pj: 12, pg: 10 - i, pp: 2 + i, pts: (10 - i) * 2 + (2 + i), orden: i + 1 }));
   escribirDemo({
     sitio: [{ id: 'config', nombreClub: 'Municipal Español de Talca', temporada: String(anio), cuotaMensual: cuota,
-      lnbUrl: 'https://www.lnbchile.cl', linkPago: '', instagram: 'https://www.instagram.com/',
+      lnbUrl: 'https://lnbchile.com/', linkPago: '', instagram: 'https://www.instagram.com/',
       textoSocios: 'Hazte socio y apoya al Español. Con tu cuota mensual financiamos la proyección y el primer equipo.',
       sociosActivos: socios.filter(s => s.activo).length }],
     plantilla: jugadores.map(({ sueldo, ...j }) => j),
