@@ -39,10 +39,10 @@
   "titulo": "Campeón de la Dimayor",
   "resultado": "Campeón; Malta Morenita fue subcampeón",
   "texto": "El momento más alto del club en la Dimayor: primer título nacional de un equipo con mayoría de jugadores nacidos en Talca. Fue su único título en los 31 años de Dimayor.",
-  "jugadores": "Julio Barraza\nSamuel Bravo\nAlejandro Pávez\nManuel Araya\nPablo Araya\nRicardo Fernández Rozas\nManuel Fernández Rozas\nEnrique Morales\nÁlvaro «Moto» Belmar\nJuan Martínez\nDale Shackleford (EE.UU.)\nWarren Bostick (EE.UU.)",
+  "jugadores": "Samuel Bravo (padre)\nJulio Barraza Gaete\nAlejandro Pávez González\nManuel Araya Méndez\nPablo Araya\nRicardo Fernández Rozas\nManuel Fernández Rozas\nEnrique Morales\nÁlvaro «Moto» Belmar\nJuan Martínez Martínez\nDale Shackleford (EE.UU.)\nWarren Bostick (EE.UU.)",
   "cuerpoTecnico": "Patricio Herrera Blanco (entrenador)",
-  "notas": "Las fuentes escriben de forma distinta los apellidos de los extranjeros (Shakleford/Chackleford, Bostick/Boxtic).",
-  "fuentes": "https://www.superdeporte.cl/2021/04/03/municipal-espanol-de-talca/\nhttps://vitrinadeportiva.cl/larga-vida-a-deportivo-espanol-en-sus-100-anos/\nhttps://canchalatina.com/2018/01/27/el-baloncesto-en-talca-es-espanol/"
+  "notas": "Las fuentes escriben de forma distinta los apellidos de los extranjeros (Shakleford/Chackleford, Bostick/Boxtic). Samuel Bravo (padre) es el padre de Samuel y Francisco «Tachuela» Bravo Barraza, campeones en 2010, 2012-13 y 2016-17; Julio Barraza es tío de Pablo y Pedro Barraza Gómez.",
+  "fuentes": "https://www.superdeporte.cl/2021/04/03/municipal-espanol-de-talca/\nhttps://vitrinadeportiva.cl/larga-vida-a-deportivo-espanol-en-sus-100-anos/\nhttps://canchalatina.com/2018/01/27/el-baloncesto-en-talca-es-espanol/\nhttps://maulehoy.cl/2021/04/04/municipal-espanol-de-talca/"
  },
  {
   "id": "h1984",
@@ -110,9 +110,10 @@
   "rival": "Boston College",
   "resultado": "3-1 en la final",
   "texto": "En la primera edición de la Liga Nacional, Español eliminó a Sagrados Corazones y a Universidad Católica en playoffs y venció 3-1 a Boston College en la final, convirtiéndose en el primer campeón de la liga.",
-  "jugadores": "Francisco Bravo\nBrandon Crawford (EE.UU.)",
-  "cuerpoTecnico": "Claudio Lavín (entrenador)",
-  "fuentes": "https://es.wikipedia.org/wiki/Liga_Nacional_de_B%C3%A1squetbol_(Chile)\nhttps://www.biobiochile.cl/noticias/2010/12/30/conoce-lo-mas-destacado-del-deporte-en-el-2010.shtml"
+  "jugadores": "Francisco «Tachuela» Bravo Barraza\nSamuel Bravo Barraza (hijo)\nSebastián Sáez Selaive\nDavid González Urrutia\nFranco Morales Ordenes\nNick Morales Ordenes\nBenjamín Acuña González\nRicardo Gómez Mondaca\nArturo González\nGiancarlo Caraboni Contreras\nJosé Fuentes\nSebastián Urrutia\nBrandon Crawford (EE.UU.)\nPeter Kwetek (extranjero)",
+  "cuerpoTecnico": "Claudio Lavín Lozier (entrenador)",
+  "fuentes": "https://es.wikipedia.org/wiki/Liga_Nacional_de_B%C3%A1squetbol_(Chile)\nhttps://www.biobiochile.cl/noticias/2010/12/30/conoce-lo-mas-destacado-del-deporte-en-el-2010.shtml\nhttps://maulehoy.cl/2021/04/04/municipal-espanol-de-talca/\nhttps://www.superdeporte.cl/2021/04/03/municipal-espanol-de-talca/\nhttps://lnbchile.com/noticias/seis-equipos-en-10-anos-la-galeria-de-campeones-de-lnb-chile",
+  "notas": "Plantel según MauleHoy y Superdeporte."
  },
  {
   "id": "h2012",
@@ -136,9 +137,10 @@
   "rival": "Boston College",
   "resultado": "3-1 en la final",
   "texto": "Segundo título de la Liga Nacional. En semifinales eliminó a AB Ancud y en la final volvió a vencer 3-1 a Boston College.",
-  "notas": "Falta confirmar el entrenador y el plantel de esta temporada.",
-  "verificar": true,
-  "fuentes": "https://es.wikipedia.org/wiki/Liga_Nacional_de_B%C3%A1squetbol_2012-13"
+  "notas": "Plantel según MauleHoy y Superdeporte; entrenador según la prensa de la época.",
+  "fuentes": "https://es.wikipedia.org/wiki/Liga_Nacional_de_B%C3%A1squetbol_2012-13\nhttps://maulehoy.cl/2021/04/04/municipal-espanol-de-talca/\nhttps://www.superdeporte.cl/2021/04/03/municipal-espanol-de-talca/\nhttps://www.biobiochile.cl/noticias/deportes/basquetbol/2017/05/08/la-dinastia-bravo-barraza-que-se-niega-a-dejar-las-filas-de-espanol-de-talca.shtml\nhttps://crtvchile.cl/el-basquetbol-chileno-despide-al-historico-carlos-loco-iglesias/",
+  "jugadores": "Francisco «Tachuela» Bravo Barraza\nSamuel Bravo Barraza (hijo)\nSebastián Sáez Selaive\nMartín Pino Lobos\nDavid González Urrutia\nPedro Barraza Gómez\nPablo Barraza Gómez\nIgnacio Vargas González\nEmmerson Ordenes\nFelipe Zapata\nDallas Green (extranjero)\nPaul Davis (extranjero)",
+  "cuerpoTecnico": "Carlos «Loco» Iglesias Báez (entrenador, Argentina)"
  },
  {
   "id": "h2017",
@@ -152,9 +154,10 @@
   "rival": "Osorno Básquetbol",
   "resultado": "4-2 en la final (75-66 en el sexto juego)",
   "texto": "Tras perder los dos primeros partidos, Español ganó cuatro seguidos y cerró la serie 4-2 como local con un 75-66. Dwight McCombs anotó 19 puntos, tomó 21 rebotes y puso 5 tapones en el partido decisivo. Alrededor de esa época el club pasó a llamarse Municipal Español de Talca, con apoyo de la Municipalidad. Con este título, el sitio oficial lo destaca como el club más laureado de la Liga Nacional, con tres campeonatos.",
-  "jugadores": "Francisco Bravo (capitán)\nSamuel Bravo\nPablo Barraza\nEduardo Sepúlveda\nDwight McCombs (EE.UU.)",
-  "cuerpoTecnico": "Gabriel Schamberger (entrenador, Argentina)",
-  "fuentes": "https://www.emol.com/noticias/Deportes/2017/05/06/857223/En-una-electrizante-final-Espanol-de-Talca-derroto-a-Osorno-y-se-alzo-como-campeon-de-la-Liga-Nacional-de-Basquetbol.html\nhttps://www.latercera.com/noticia/espanol-talca-se-titula-campeon-la-liga-nacional-basquetbol/\nhttps://www.t13.cl/noticia/deportes13/polideportivo/espanol-talca-supera-osorno-y-se-corona-campeon-liga-nacional-basquetbol\nhttps://xn--espaoldetalca-lkb.cl/historia/"
+  "jugadores": "Francisco «Tachuela» Bravo Barraza (capitán)\nSamuel Bravo Barraza (hijo)\nPablo Barraza Gómez\nEduardo Sepúlveda Soto\nTomás Pávez Badilla\nGabriel Garrido González\nRicardo Gómez Mondaca\nBladimir Lamberg Bastardo\nVicente Guaico González\nGuillermo Quezada Zúñiga\nDwight McCombs (EE.UU., MVP de la final)\nDecorey Jones (EE.UU.)",
+  "cuerpoTecnico": "Gabriel Schamberger Mossoni (entrenador, Argentina)",
+  "fuentes": "https://www.emol.com/noticias/Deportes/2017/05/06/857223/En-una-electrizante-final-Espanol-de-Talca-derroto-a-Osorno-y-se-alzo-como-campeon-de-la-Liga-Nacional-de-Basquetbol.html\nhttps://www.latercera.com/noticia/espanol-talca-se-titula-campeon-la-liga-nacional-basquetbol/\nhttps://www.t13.cl/noticia/deportes13/polideportivo/espanol-talca-supera-osorno-y-se-corona-campeon-liga-nacional-basquetbol\nhttps://xn--espaoldetalca-lkb.cl/historia/\nhttps://maulehoy.cl/2021/04/04/municipal-espanol-de-talca/\nhttps://www.biobiochile.cl/noticias/deportes/basquetbol/2017/05/08/la-dinastia-bravo-barraza-que-se-niega-a-dejar-las-filas-de-espanol-de-talca.shtml",
+  "notas": "Plantel según MauleHoy; Superdeporte menciona a Carlos Iglesias como entrenador, pero la prensa de 2017 nombra a Schamberger."
  },
  {
   "id": "h2019",
@@ -167,7 +170,10 @@
   "rival": "CD Sergio Ceppi",
   "resultado": "2-0 en la final (102-93 en el partido decisivo)",
   "texto": "Tras descender en la temporada 2018-19 (10 triunfos y 20 derrotas), Español volvió de inmediato: venció 2-0 a CD Sergio Ceppi en la final de la Segunda División de la Liga Nacional y ascendió a Primera para la temporada 2020-21.",
-  "fuentes": "https://lnbchile.com/noticias/salud-al-campeon-espanol-esta-de-vuelta-en-primera\nhttps://www.alairelibre.cl/polideportivo/espanol-de-talca-se-consagro-campeon-de-la-segunda-division-de-la-lnb-y-regreso-a-primera/"
+  "fuentes": "https://lnbchile.com/noticias/salud-al-campeon-espanol-esta-de-vuelta-en-primera\nhttps://www.alairelibre.cl/polideportivo/espanol-de-talca-se-consagro-campeon-de-la-segunda-division-de-la-lnb-y-regreso-a-primera/",
+  "jugadores": "Francisco «Tachuela» Bravo Barraza (capitán)\nPablo Barraza Gómez\nTrevion Leonard (EE.UU.)",
+  "notas": "Plantel parcial: solo los jugadores nombrados en las crónicas de la final. Falta confirmar el resto del plantel y el entrenador.",
+  "verificar": true
  },
  {
   "id": "h2021",
@@ -232,16 +238,6 @@
   "notas": "El listado del centenario incluye más nombres entre Antonio Cáceres Narváez y Ricardo Neira Morales que no se pudieron recuperar. Falta el orden y los años de cada presidencia.",
   "verificar": true,
   "fuentes": "https://maulehoy.cl/2021/04/04/municipal-espanol-de-talca/\nhttps://diariotalca.cl/espanol-de-talca-enfrenta-grave-crisis-deportiva-e-institucional/"
- },
- {
-  "id": "hfiguras",
-  "orden": 0,
-  "anio": "",
-  "tipo": "Figura",
-  "titulo": "Figuras del club",
-  "texto": "La familia Bravo Barraza es leyenda del básquetbol del Maule: Samuel Bravo (padre) fue campeón en 1981 y sus hijos Samuel y Francisco «Tachuela» Bravo fueron pilares del título de 2017 (Francisco también en 2010). Pablo Barraza, sobrino de Julio Barraza (campeón 1981), fue campeón en 2017. Entre los extranjeros destacados figuran Stanley Robinson y Tyran Walker.",
-  "jugadores": "Samuel Bravo (padre)\nSamuel Bravo\nFrancisco «Tachuela» Bravo\nJulio Barraza\nPablo Barraza\nStanley Robinson (EE.UU.)\nTyran Walker (EE.UU.)",
-  "fuentes": "https://canchalatina.com/2018/01/27/el-baloncesto-en-talca-es-espanol/\nhttps://es.wikipedia.org/wiki/Club_Deportivo_Espa%C3%B1ol_de_Talca\nhttps://en.wikipedia.org/wiki/Espa%C3%B1ol_de_Talca"
  },
  {
   "id": "hsede",

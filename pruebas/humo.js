@@ -38,6 +38,8 @@ const servidor = http.createServer((req, res) => {
   afirmar(await pagina.locator('#estrellas .estrella:not(.menor)').count() === 4, 'cuatro estrellas de campeón');
   afirmar(await pagina.locator('#recintos .tarjeta-h').count() >= 2, 'recintos');
   afirmar(await pagina.locator('#temporadas .temporada').count() >= 20, 'planteles por temporada');
+  afirmar(await pagina.locator('#campeones .campeon').count() >= 5, 'equipos campeones');
+  afirmar((await pagina.textContent('#campeones')).includes('Pedro Barraza Gómez'), 'plantel campeón 2013');
   await foto('0-historia');
   await pagina.evaluate(() => localStorage.clear());
 

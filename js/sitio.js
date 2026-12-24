@@ -130,6 +130,16 @@ function pintarHistoria(hitos) {
   $('estrellas').innerHTML = titulos.length ? titulos.map(h => `
     <div class="estrella ${h.estrella ? '' : 'menor'}" title="${esc(h.titulo)}">${ESTRELLA}<b>${esc(h.anio)}</b><span>${esc(h.competencia || '')}</span></div>`).join('')
     + `<p class="sub estrellas-total">${estrellas.length} estrellas de campeón de Chile</p>` : '';
+  $('campeones').innerHTML = titulos.map(h => `
+    <article class="campeon ${h.estrella ? '' : 'menor'}">
+      <header><span class="c-estrella">${ESTRELLA}</span><div><b class="c-anio">${esc(h.anio)}</b><span class="c-comp">${esc(h.competencia || '')}</span></div>
+        ${h.verificar ? '<span class="etiqueta revisar">Por confirmar</span>' : ''}</header>
+      <h4>${esc(h.titulo)}</h4>
+      ${h.resultado ? `<p class="hito-res">${h.rival ? 'Final vs ' + esc(h.rival) + ' · ' : ''}${esc(h.resultado)}</p>` : ''}
+      ${lineas(h.cuerpoTecnico).length ? `<p class="dt">DT: ${lineas(h.cuerpoTecnico).map(t => esc(t.replace(/\s*\(entrenador(, )?/, ' (').replace(' ()', ''))).join(' · ')}</p>` : ''}
+      ${lineas(h.jugadores).length ? `<ul class="c-plantel">${lineas(h.jugadores).map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : '<p class="sub">Plantel por confirmar.</p>'}
+      ${h.notas ? `<p class="nota-t">${esc(h.notas)}</p>` : ''}${h.fuentes ? `<p class="fuentes">Fuentes: ${enlaces(h.fuentes)}</p>` : ''}
+    </article>`).join('') || '<div class="vacio">Sin títulos registrados.</div>';
   $('linea-tiempo').innerHTML = tiempo.map(h => `
     <article class="hito tipo-${esc(String(h.tipo || '').toLowerCase())}">
       <div class="hito-anio">${esc(h.anio)}</div>
@@ -146,7 +156,7 @@ function pintarHistoria(hitos) {
   const tarjeta = h => `<div class="tarjeta-h"><h4>${esc(h.titulo)}</h4><p>${esc(h.texto || '')}</p>
     ${lista('', h.dirigentes) || lista('', h.jugadores)}${h.fuentes ? `<p class="fuentes">Fuentes: ${enlaces(h.fuentes)}</p>` : ''}</div>`;
   $('recintos').innerHTML = hitos.filter(h => h.tipo === 'Recinto').map(tarjeta).join('') || '<div class="vacio">Sin datos.</div>';
-  $('dirigentes').innerHTML = hitos.filter(h => !Number(h.orden) && ['Directiva', 'Figura'].includes(h.tipo)).map(tarjeta).join('') || '<div class="vacio">Sin datos.</div>';
+  $('dirigentes').innerHTML = hitos.filter(h => !Number(h.orden) && h.tipo === 'Directiva').map(tarjeta).join('') || '<div class="vacio">Sin datos.</div>';
 }
 
 cargar().catch(e => { console.error(e); document.body.insertAdjacentHTML('afterbegin', '<div class="demo-banda">No se pudieron cargar los datos. Intenta recargar la página.</div>'); });

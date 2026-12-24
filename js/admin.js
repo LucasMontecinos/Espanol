@@ -664,7 +664,7 @@ const SIMPLES = {
     campos: [
       { k: 'orden', label: 'Año (para ordenar)', tipo: 'number', ayuda: 'Ej: 2017. Deja 0 para recintos, dirigentes o figuras sin año.' },
       { k: 'anio', label: 'Año o temporada (como se muestra)', placeholder: '2016-17' },
-      { k: 'tipo', label: 'Tipo', tipo: 'select', opciones: ['Campeonato', 'Hito', 'Temporada', 'Internacional', 'Recinto', 'Directiva', 'Figura'] },
+      { k: 'tipo', label: 'Tipo', tipo: 'select', opciones: ['Campeonato', 'Hito', 'Temporada', 'Internacional', 'Recinto', 'Directiva'] },
       { k: 'fecha', label: 'Fecha exacta', tipo: 'date' },
       { k: 'titulo', label: 'Título', req: true, ancho: true },
       { k: 'competencia', label: 'Competencia' },
