@@ -76,20 +76,6 @@
   "fuentes": "https://es.wikipedia.org/wiki/Liga_Sudamericana_de_Clubes_1997\nhttps://en.wikipedia.org/wiki/1997_Liga_Sudamericana_de_B%C3%A1squetbol"
  },
  {
-  "id": "h2001",
-  "orden": 2001,
-  "anio": "2001",
-  "tipo": "Campeonato",
-  "estrella": false,
-  "competencia": "Dimayor Apertura",
-  "titulo": "Campeón del Torneo de Apertura de la Dimayor",
-  "texto": "Wikipedia en inglés registra un título del Torneo de Apertura de la Dimayor 2001; no aparece en otras fuentes, por lo que hay que confirmarlo. Esa temporada el equipo era dirigido por Claudio Quezada y desvinculó al extranjero Silester Rivers después del Apertura. En la Dimayor 2001-02 fue eliminado en semifinales por Provincial Llanquihue.",
-  "jugadores": "Silester Rivers (extranjero, hasta el Apertura)",
-  "cuerpoTecnico": "Claudio Quezada (entrenador)",
-  "verificar": true,
-  "fuentes": "https://en.wikipedia.org/wiki/Espa%C3%B1ol_de_Talca\nhttps://www.solobasket.com/dimayor-la-previa-03102001\nhttps://www.solobasket.com/provincial-llanquihue-la-final-dimayor-2001-2002"
- },
- {
   "id": "h2009",
   "orden": 2009,
   "anio": "2009",
@@ -171,9 +157,9 @@
   "resultado": "2-0 en la final (102-93 en el partido decisivo)",
   "texto": "Tras descender en la temporada 2018-19 (10 triunfos y 20 derrotas), Español volvió de inmediato: venció 2-0 a CD Sergio Ceppi en la final de la Segunda División de la Liga Nacional y ascendió a Primera para la temporada 2020-21.",
   "fuentes": "https://lnbchile.com/noticias/salud-al-campeon-espanol-esta-de-vuelta-en-primera\nhttps://www.alairelibre.cl/polideportivo/espanol-de-talca-se-consagro-campeon-de-la-segunda-division-de-la-lnb-y-regreso-a-primera/",
-  "jugadores": "Francisco «Tachuela» Bravo Barraza (capitán)\nPablo Barraza Gómez\nTrevion Leonard (EE.UU.)",
-  "notas": "Plantel parcial: solo los jugadores nombrados en las crónicas de la final. Falta confirmar el resto del plantel y el entrenador.",
-  "verificar": true
+  "jugadores": "Francisco «Tachuela» Bravo Barraza (capitán)\nPablo Barraza Gómez\nTrevion Leonard (EE.UU.)\nJorge Coronado\nJaime Avendaño\nDiego Zerené\nDavid González\nSebastián Rojas\nDanko García\nRafael Flores\nTomás Pávez\nSimón Davies\nJuan Pablo Morel",
+  "notas": "Plantel y entrenador aportados por el club.",
+  "cuerpoTecnico": "Nicolás Altalef (entrenador, Uruguay)"
  },
  {
   "id": "h2021",
